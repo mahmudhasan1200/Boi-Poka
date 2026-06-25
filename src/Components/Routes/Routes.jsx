@@ -3,6 +3,7 @@ import Root from "../Root/Root";
 import BookDetails from "../BookDetails/BookDetails";
 import BannerAndBooks from "../Header/BannerAndBooks";
 import ListedBooks from "../ListedBooks/ListedBooks";
+import ChartOfPages from "../PagesToRead/ChartOfPages";
 
 const router = createBrowserRouter([
   {
@@ -22,6 +23,10 @@ const router = createBrowserRouter([
       {
         path: "/listedBooks",
         Component: ListedBooks,
+      },
+      {
+        path: "/pagesToRead",
+        Component: ChartOfPages,
       },
     ],
   },

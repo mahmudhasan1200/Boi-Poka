@@ -2,27 +2,43 @@ import { useContext, useState } from "react";
 import { GrLocation } from "react-icons/gr";
 import { IoIosPerson } from "react-icons/io";
 import { RiPageSeparator } from "react-icons/ri";
-import { useNavigate, useRouteLoaderData } from "react-router";
+import { useNavigate } from "react-router";
 import { BookContext } from "../Global_Context_Cloud/BookContext";
+import DropdownMenu from "./DropDownMenu";
 
 export default function BookTabsLayout() {
   // Simple UI state just to toggle the visual active tabs
   const [activeTab, setActiveTab] = useState("read");
 
-  // Load data from the root loader
-  const bookDetails = useRouteLoaderData("root");
+  // Sorting Data
+  // 1. Tracking the Sorting selection
+  const [sortBy, setSortBy] = useState("");
 
-  const { wishlist } = useContext(BookContext);
+  // 2. Read List and Wish List data
+  const { wishlist, readList } = useContext(BookContext);
 
-  // Select which data layout to map over based on active tab state
-  const currentBooks = activeTab === "read" ? bookDetails : wishlist;
+  // 3. Select which data layout to map over based on active tab state
+  const currentBooks = activeTab === "read" ? readList : wishlist;
+
+  // 4. Making a shallow coppy
+  const sortedBooks = [...currentBooks].sort((a, b) => {
+    if (sortBy === "rating") {
+      return b.rating - a.rating;
+    }
+    if (sortBy === "totalPages") {
+      return b.totalPages - a.totalPages;
+    }
+    if (sortBy === "yearOfPublishing") {
+      return b.yearOfPublishing - a.yearOfPublishing;
+    }
+    return 0;
+  });
 
   //   Navigate
   const navigate = useNavigate();
 
   return (
     <div className="max-w-5xl mx-auto p-6 font-sans">
-      {/* Tab Switcher Headers */}
       {/* Tab Switcher Headers */}
       <div className="flex border-b border-gray-200 mb-6 text-sm">
         <button
@@ -49,12 +65,13 @@ export default function BookTabsLayout() {
 
       {/* Dynamic Render Container */}
       <div className="space-y-6">
-        {currentBooks.length === 0 ? (
+        <DropdownMenu sortBy={sortBy} setSortBy={setSortBy}></DropdownMenu>
+        {sortedBooks?.length === 0 ? (
           <div className="text-center py-12 text-gray-400 border border-dashed rounded-2xl">
             No books found in this list.
           </div>
         ) : (
-          currentBooks.map((book) => (
+          sortedBooks.map((book) => (
             <div
               key={book.bookId}
               className="flex flex-col sm:flex-row items-center sm:items-start gap-6 p-6 border border-gray-200 rounded-3xl bg-white shadow-sm"

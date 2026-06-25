@@ -7,8 +7,8 @@ const BookDetails = () => {
   const clickedBookDetails = useRouteLoaderData("root");
   const { bookId } = useParams();
 
-  // Handle the WishListBooks
-  const { addToWishList } = useContext(BookContext);
+  // Handle the ReadListBoks and WishListBooks
+  const { addToWishList, addToReadList } = useContext(BookContext);
 
   // Showing only the clicked book details
   const bookDetails = clickedBookDetails?.find(
@@ -114,7 +114,10 @@ const BookDetails = () => {
 
         {/* Action Buttons */}
         <div className="flex gap-4 mt-auto">
-          <button className="btn btn-outline border-gray-300 hover:bg-gray-50 hover:text-gray-900 rounded-lg px-8 font-medium capitalize text-sm bg-transparent text-gray-700 min-h-0 h-11">
+          <button
+            onClick={() => addToReadList(bookDetails)}
+            className="btn btn-outline border-gray-300 hover:bg-gray-50 hover:text-gray-900 rounded-lg px-8 font-medium capitalize text-sm bg-transparent text-gray-700 min-h-0 h-11"
+          >
             Read
           </button>
           <button

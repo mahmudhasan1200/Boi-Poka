@@ -57,13 +57,46 @@ const NavBar = () => {
           <div className="navbar-center hidden lg:flex">
             <ul className="menu menu-horizontal px-1">
               <li>
-                <NavLink to={"/"}>Home</NavLink>
+                <NavLink
+                  to={"/"}
+                  className={({ isActive }) =>
+                    `px-4 py-2 rounded-lg font-medium transition-all text-sm ${
+                      isActive
+                        ? "bg-transparent border border-[#23be0a] text-[#23be0a] font-semibold"
+                        : "text-gray-500 hover:text-gray-900"
+                    }`
+                  }
+                >
+                  Home
+                </NavLink>
               </li>
               <li>
-                <NavLink to={"/listedBooks"}>Listed Books</NavLink>
+                <NavLink
+                  to={"/listedBooks"}
+                  className={({ isActive }) =>
+                    `px-4 py-2 rounded-lg font-medium transition-all text-sm ${
+                      isActive
+                        ? "bg-transparent border border-[#23be0a] text-[#23be0a] font-semibold"
+                        : "text-gray-500 hover:text-gray-900"
+                    }`
+                  }
+                >
+                  Listed Books
+                </NavLink>
               </li>
               <li>
-                <a>Pages to Read</a>
+                <NavLink
+                  to={"/pagesToRead"}
+                  className={({ isActive }) =>
+                    `px-4 py-2 rounded-lg font-medium transition-all text-sm ${
+                      isActive
+                        ? "bg-transparent border border-[#23be0a] text-[#23be0a] font-semibold"
+                        : "text-gray-500 hover:text-gray-900"
+                    }`
+                  }
+                >
+                  Pages to Read
+                </NavLink>
               </li>
             </ul>
           </div>
